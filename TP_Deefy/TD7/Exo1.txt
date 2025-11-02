@@ -1,0 +1,39 @@
+1. Fichier et namespace de la classe Logger
+- Fichier : src/Monolog/Logger.php
+- Namespace : Monolog
+2. Namespaces de ErrorHandler et Registry
+- Oui, elles sont dans le même namespace :
+- Namespace : Monolog
+- Fichiers : src/Monolog/ErrorHandler.php et src/Monolog/Registry.php
+3. Namespace commun des classes dans Handler
+- Namespace : Monolog\Handler
+- Toutes les classes dans src/Monolog/Handler/ auront ce namespace.
+4. Chemin complet de \Monolog\Processor\HostnameProcessor
+- Chemin : src/Monolog/Processor/HostnameProcessor.php
+5. Chemin complet de \Monolog\Handler\Slack\SlackRecord
+- Chemin : src/Monolog/Handler/Slack/SlackRecord.php
+6. Ajout de JsonFormatter dans \Monolog\Formatter
+- Fichier à créer : src/Monolog/Formatter/JsonFormatter.php
+- Le nom du fichier doit correspondre exactement au nom de la classe.
+7. Classe et namespace pour src/Monolog/Formatter/sql/SqlFormatter.php
+- Classe : SqlFormatter
+- Namespace : Monolog\Formatter\sql
+8. Impact du renommage de \Monolog\ErrorHandler en \Monolog\Handler\ErrorHandler
+- Il faut déplacer le fichier :
+- De : src/Monolog/ErrorHandler.php
+- À : src/Monolog/Handler/ErrorHandler.php
+- Et modifier le namespace dans le fichier : namespace Monolog\Handler;
+9. Erreur \Monolog\Handler\Curl\Utils : class not found — causes possibles
+- Le fichier src/Monolog/Handler/Curl/Utils.php n’existe pas ou est mal nommé.
+- Le namespace dans le fichier ne correspond pas à Monolog\Handler\Curl.
+- Le chemin PSR-4 dans composer.json est mal configuré.
+- Le fichier n’est pas inclus dans l’autoloader (ex. : oubli dans Composer ou autoloader perso).
+10. Renommer src/ en lib/ — impact
+- Il faut modifier la configuration PSR-4 dans composer.json :
+"autoload": {
+  "psr-4": {
+    "Monolog\\": "lib/Monolog"
+  }
+}
+- Puis exécuter :
+composer dump-autoload

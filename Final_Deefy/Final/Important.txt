@@ -1,0 +1,11 @@
+Un problème dû à xampp ma forcé à le désinstaller pour le réinstaller par la suite,
+malheureusement, lors de cette opération, j'ai perdu 6 TD que j'ai dû entierement
+refaire, étant donnée mon envie de rattraper pour être à jour, lorsque j'ai refait ces TD
+j'ai quelque peu baclé certain code et je m'en rend compte seulement maintenant
+puisque j'ai des erreurs redondantes qui arrive lors de ce TD dû au TD 5, je dois donc
+remanier certain code, par exemple playlist, qui par manque d'attention lorsque je 
+refaisait la class n'était pas enfant d'AudioList, j'ai donc dû tout remaner à
+partir d'ici.
+
+Pour gérér l'accès des images j'ai du modifier la table :
+ALTER TABLE track ADD COLUMN cover_file TEXT;
